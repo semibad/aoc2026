@@ -1,0 +1,29 @@
+{
+  "name": "aoc-2026",
+  "version": "1.0.0",
+  "description": "Advent of Code 2026",
+  "type": "module",
+  "scripts": {
+    "go": "node --max-old-space-size=24576",
+    "new": "node newDay.js",
+    "lint": "eslint ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/semibad/adventofcode2023.git"
+  },
+  "author": "andi farr",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/semibad/adventofcode2023/issues"
+  },
+  "homepage": "https://github.com/semibad/adventofcode2023#readme",
+  "dependencies": {
+    "pathfinding": "^0.4.18"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.14.0"
+  }
+}
