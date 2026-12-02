@@ -29,10 +29,10 @@ const solvePartOne = (input) => {
     return parsed;
 }
 
-const solvePartTwo = (input) => {
-    const parsed = formatInput(input);
-    return parsed;
-}
+// const solvePartTwo = (input) => {
+//     const parsed = formatInput(input);
+//     return parsed;
+// }
 
 console.log(solvePartOne(test));
 // console.log(solvePartOne(data));

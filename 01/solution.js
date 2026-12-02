@@ -10,8 +10,8 @@ const solve = (input, topThree = true) => {
     const itemsToMultiply = Object.entries(counted)
         .sort((a, b) => topThree ? b[1] - a[1] : a[1] - b[1])
         .slice(0, 3);
-    const solution = itemsToMultiply.reduce((out, curr) => !out ? Number(curr[0]) : out * Number(curr[0]), 0);
-    return solution;
+        
+    return itemsToMultiply.reduce((out, curr) => !out ? Number(curr[0]) : out * Number(curr[0]), 0);
 }
 
 console.log(solve(test, true));

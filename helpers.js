@@ -9,6 +9,7 @@ const load = (dir) => {
 };
 
 // composable splitters: raw string in, structure out
+const chars = str => str.split('');
 const lines = str => str.split('\n');
 const numbers = str => lines(str).map(num => Number(num));
 const blocks = str => str.split('\n\n');
@@ -84,7 +85,7 @@ const sumArray = arr => arr.reduce((out, curr) => out + curr, 0);
 const multArray = arr => arr.reduce((out, curr) => out * curr, 1);
 
 export {
-    load, lines, numbers, blocks, grid,
+    load, chars, lines, numbers, blocks, grid,
     readData, singleLineSplit, toStrings, toNumbers, toMultidimensional, toMultidimensionalNumeric, 
     toBlocks, toMultidimensionalBlocks, singleLineToNumbers, saveNumbers, saveString, deepClone, hash,
     sortAscending, sumArray, multArray
