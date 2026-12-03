@@ -2,11 +2,22 @@ import fs from 'fs';
 
 const __dirname = import.meta.dirname;
 
-// load raw test + data input from a day's folder; call with import.meta.dirname from a solution
-const load = (dir) => {
-    const read = name => fs.readFileSync(`${dir}/${name}.txt`, 'utf8').trimEnd();
-    return { test: read('test'), data: read('data') };
+const readIfExists = path => fs.existsSync(path) ? fs.readFileSync(path, 'utf8').trimEnd() : undefined;
+
+const loadFolder = (dir, folder = 'tests') => {
+    const path = `${dir}/${folder}`;
+    if (!fs.existsSync(path)) return {};
+    return Object.fromEntries(fs.readdirSync(path)
+        .filter(file => file.endsWith('.txt'))
+        .sort()
+        .map(file => [file.slice(0, -4), readIfExists(`${path}/${file}`)]));
 };
+
+const load = (dir) => ({
+    test: readIfExists(`${dir}/test.txt`),
+    data: readIfExists(`${dir}/data.txt`),
+    tests: loadFolder(dir),
+});
 
 // composable splitters: raw string in, structure out
 const chars = str => str.split('');
@@ -15,8 +26,7 @@ const numbers = str => lines(str).map(num => Number(num));
 const blocks = str => str.split('\n\n');
 const grid = str => lines(str).map(row => row.split(''));
 
-// --- older (day, file) helpers, kept so previous years' code still drops in ---
-
+// OLD-STYLE HELPERS
 // basic read of file from given day number
 const readData = (day, file = 'data') => fs.readFileSync(`${__dirname}/${day}/${file}.txt`, 'utf8');
 
@@ -85,7 +95,7 @@ const sumArray = arr => arr.reduce((out, curr) => out + curr, 0);
 const multArray = arr => arr.reduce((out, curr) => out * curr, 1);
 
 export {
-    load, chars, lines, numbers, blocks, grid,
+    load, loadFolder, chars, lines, numbers, blocks, grid,
     readData, singleLineSplit, toStrings, toNumbers, toMultidimensional, toMultidimensionalNumeric, 
     toBlocks, toMultidimensionalBlocks, singleLineToNumbers, saveNumbers, saveString, deepClone, hash,
     sortAscending, sumArray, multArray

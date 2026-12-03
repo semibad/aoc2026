@@ -6,7 +6,8 @@
   "scripts": {
     "go": "node --max-old-space-size=24576",
     "new": "node newDay.js",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "vitest"
   },
   "repository": {
     "type": "git",
@@ -24,6 +25,7 @@
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "eslint": "^9.39.5",
-    "globals": "^17.14.0"
+    "globals": "^17.14.0",
+    "vitest": "^5.1.2"
   }
 }
