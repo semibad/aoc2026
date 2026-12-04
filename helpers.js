@@ -15,6 +15,7 @@ const loadFolder = (dir, folder = 'tests') => {
 
 const load = (dir) => ({
     test: readIfExists(`${dir}/test.txt`),
+    test2: readIfExists(`${dir}/test2.txt`),
     data: readIfExists(`${dir}/data.txt`),
     tests: loadFolder(dir),
 });
