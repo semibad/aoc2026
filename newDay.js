@@ -44,8 +44,7 @@ if (import.meta.main) {
 }
 `;
 
-const testTemplate = `import { describe, it, expect } from 'vitest';
-import { load } from '../helpers.js';
+const testTemplate = `import { load } from '../helpers.js';
 import { solvePartOne } from './solution.js';
 
 const { test, data, tests } = load(import.meta.dirname);
